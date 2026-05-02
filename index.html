@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalandos Osztás Feladatlap</title>
+    <style>
+        body { font-family: 'Helvetica', Arial, sans-serif; background-color: #f0fff4; padding: 40px; display: flex; justify-content: center; }
+        .page { width: 700px; background: white; padding: 50px; border: 1px solid #d1d5db; box-shadow: 0 4px 6px rgba(0,0,0,0.1); color: #166534; }
+        .header { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 30px; }
+        .student-info { margin-bottom: 20px; font-weight: bold; }
+        .intro { text-align: center; font-style: italic; margin-bottom: 40px; color: #15803d; }
+        .task { margin-bottom: 50px; }
+        .task-title { font-weight: bold; margin-bottom: 10px; color: #15803d; }
+        .icons { text-align: center; font-size: 32px; letter-spacing: 5px; margin: 20px 0; background: #fff; padding: 10px; border-radius: 10px; }
+        .math-row { text-align: center; font-size: 28px; font-weight: bold; }
+        input[type="number"] { width: 80px; font-size: 24px; border: none; border-bottom: 3px solid #166534; text-align: center; outline: none; background: transparent; }
+        input[type="text"] { border: none; border-bottom: 1px solid #166534; outline: none; width: 200px; }
+        .divider { border-bottom: 1px solid #9ca3af; margin: 20px 0; }
+        .footer { text-align: center; font-weight: bold; color: #15803d; font-size: 20px; margin-top: 30px; }
+        button { display: block; margin: 30px auto; padding: 15px 30px; background: #22c55e; color: white; border: none; border-radius: 10px; font-size: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <form id="matekForm" action="https://docs.google.com/forms/d/e/1FAIpQLScJ7PiT87veg9LQjsYyOXJz-NlYbESXhcEI4XyZj5gNOdXtYw/formResponse" method="POST">
+            <div class="header">🐟 Kalandos Osztás Feladatlap 🎈</div>
+            
+            <div class="student-info">
+                Név: <input type="text" name="entry.933147155" required> Dátum: _________
+            </div>
+
+            <div class="intro">
+                Szia, kis Matek-Hős! Ma az igazságos osztozkodást fogjuk gyakorolni. Segíts a szereplőknek szétosztani a kincseket!
+            </div>
+
+            <!-- 1. Feladat -->
+            <div class="task">
+                <div class="task-title">1. Az éhes kiscicák 🐱</div>
+                <p>Van 10 szem halacskánk. Oszd el őket 2 kiscica között egyenlően! Hány halat kap egy cica?</p>
+                <div class="icons">🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟</div>
+                <div class="math-row">10 : 2 = <input type="number" id="v1" name="entry.1090447459" required></div>
+                <div class="divider"></div>
+            </div>
+
+            <!-- 2. Feladat -->
+            <div class="task">
+                <div class="task-title">2. Színes lufik a buliban 🎈</div>
+                <p>Összesen 12 lufit fújtunk fel. 3 gyereknek adjuk oda őket, ugyanannyit mindenkinek. Hány lufi jut egy gyereknek?</p>
+                <div class="icons">🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈</div>
+                <div class="math-row">12 : 3 = <input type="number" id="v2" name="entry.289624223" required></div>
+                <div class="divider"></div>
+            </div>
+
+            <!-- 3. Feladat -->
+            <div class="task">
+                <div class="task-title">3. Édes almák a kosárban 🍎</div>
+                <p>Van 15 piros almánk. 5 kis kosárba szeretnénk tenni őket. Hány alma kerül egy kosárba?</p>
+                <div class="icons">🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎</div>
+                <div class="math-row">15 : 5 = <input type="number" id="v3" name="entry.747073086" required></div>
+                <div class="divider"></div>
+            </div>
+
+            <div class="footer">Szuper ügyes vagy! 🎨✨</div>
+            
+            <button type="submit" onclick="return befejezes()">KÉSZEN VAGYOK!</button>
+        </form>
+    </div>
+
+    <script>
+        const indulas = Date.now();
+        function befejezes() {
+            const ido = Math.floor((Date.now() - indulas) / 1000);
+            let pont = 0;
+            if(document.getElementById('v1').value == "5") pont++; // Javítva az eredeti kép alapján (10:2=5)
+            if(document.getElementById('v2').value == "4") pont++;
+            if(document.getElementById('v3').value == "3") pont++;
+            alert("Ügyes vagy!\nPontszám: " + pont + "/3\nIdő: " + ido + " másodperc");
+            return true;
+        }
+    </script>
+</body>
+</html>
